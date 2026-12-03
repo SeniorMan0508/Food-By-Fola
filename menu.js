@@ -89,7 +89,7 @@ if (hamburger && navLinks) {
         if (filtered.length === 0) {
             const emptyHeading = meals.length === 0 ? 'No dishes published yet' : 'No meals match your search';
             const emptyBody = meals.length === 0
-                ? 'Our chef will publish fresh dishes with pictures, prices, and descriptions soon. Owners can add meals in the <a href="admin.html">Admin Portal</a>.'
+                ? 'Our chef will publish fresh dishes with pictures, prices, and descriptions soon.'
                 : 'Try another category or search term, or publish new meals in the <a href="admin.html">Admin Portal</a>.';
             menuGrid.innerHTML = `
                 <div class="empty-menu-state">
