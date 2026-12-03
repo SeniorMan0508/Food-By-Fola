@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Treat Time Food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <script src="menu-data.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="container admin-header-inner">
+        <a href="index.html" class="logo">
+            <img src="./images/TreatTimeFood_Logo.png" alt="Treat Time Food logo">
+            <div>
+                <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
+                <span class="admin-badge">Admin Portal</span>
+            </div>
+        </a>
+
+        <nav class="admin-nav">
+            <a href="index.html">Home</a>
+            <a href="menu.html" class="btn-outline-sm">View Live Menu</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container admin-main">
+    <section class="admin-intro">
+        <div>
+            <span class="eyebrow">Menu Publishing</span>
+            <h1>Publish Your Meals</h1>
+            <p>Upload each dish picture, set its price, and write a mouth-watering description. Published dishes appear immediately on your live menu.</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <strong id="statTotalMeals">0</strong>
+                <span>Total Meals</span>
+            </div>
+            <div class="stat-box">
+                <strong id="statCategories">0</strong>
+                <span>Meal Types</span>
+            </div>
+            <div class="stat-box">
+                <strong id="statFeatured">0</strong>
+                <span>Featured</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="adminAlert" class="admin-alert" hidden></div>
+
+    <section class="admin-workspace">
+        <!-- Upload / Edit Meal Panel -->
+        <aside class="panel upload-panel">
+            <div class="panel-head">
+                <h2 id="formHeading">Upload New Meal</h2>
+                <button type="button" id="cancelEditBtn" class="text-btn" hidden>Cancel Edit</button>
+            </div>
+
+            <form id="mealForm" class="meal-form">
+                <input type="hidden" id="editingMealId">
+
+                <div class="form-group">
+                    <label for="mealImageInput">Meal Picture <span class="req">*</span></label>
+                    <label for="mealImageInput" class="drop-zone" id="dropZone">
+                        <input type="file" id="mealImageInput" accept="image/*" hidden>
+                        <img id="imagePreview" src="" alt="Meal preview" hidden>
+                        <div class="drop-placeholder" id="dropPlaceholder">
+                            <span class="upload-icon">📷</span>
+                            <strong>Click to upload meal picture</strong>
+                            <small>or drag &amp; drop (JPG, PNG, WEBP)</small>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="mealNameInput">Meal Name <span class="req">*</span></label>
+                    <input type="text" id="mealNameInput" placeholder="e.g., Smoky Jollof Rice & Chicken" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mealTypeSelect">Meal Type / Category <span class="req">*</span></label>
+                    <select id="mealTypeSelect" required>
+                        <!-- Populated by admin.js -->
+                    </select>
+                </div>
+
+                <div class="form-group" id="customTypeGroup" hidden>
+                    <label for="customMealTypeInput">Custom Meal Type <span class="req">*</span></label>
+                    <input type="text" id="customMealTypeInput" placeholder="e.g., Party Trays">
+                </div>
+
+                <div class="form-group">
+                    <label for="mealPriceInput">Price (₦) <span class="req">*</span></label>
+                    <input type="number" id="mealPriceInput" min="0" step="50" placeholder="e.g., 3500" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mealDescriptionInput">Food Description <span class="req">*</span></label>
+                    <textarea id="mealDescriptionInput" rows="3" placeholder="e.g., Served hot with grilled chicken, plantain, and signature pepper sauce." required></textarea>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="mealFeaturedInput">
+                    <span>Feature in "Popular Dishes" on Home page</span>
+                </label>
+
+                <button type="submit" class="btn-primary-full" id="submitMealBtn">Publish Meal to Menu</button>
+            </form>
+        </aside>
+
+        <!-- Existing Meals List Panel -->
+        <section class="panel list-panel">
+            <div class="list-header">
+                <h2>Current Menu Items</h2>
+                <div class="list-actions">
+                    <button type="button" id="exportMenuBtn" class="btn-ghost-sm">Export JSON</button>
+                    <label class="btn-ghost-sm import-label">
+                        Import JSON
+                        <input type="file" id="importMenuInput" accept="application/json" hidden>
+                    </label>
+                    <button type="button" id="clearMenuBtn" class="btn-danger-sm">Clear All</button>
+                </div>
+            </div>
+
+            <div class="list-filters">
+                <input type="search" id="adminSearchInput" placeholder="Search uploaded meals...">
+                <select id="adminTypeFilter">
+                    <option value="All">All Meal Types</option>
+                </select>
+            </div>
+
+            <div id="adminMealsGrid" class="admin-meals-grid">
+                <!-- Populated by admin.js -->
+            </div>
+        </section>
+    </section>
+</main>
+
+<footer class="admin-footer">
+    <div class="container admin-footer-inner">
+        <span>Treat Time Food • WhatsApp: 0816 863 4540 • Email: treattimefoodhub@gmail.com</span>
+        <span>Saved locally in this browser for instant menu updates</span>
+    </div>
+</footer>
+
+</body>
+</html>
+

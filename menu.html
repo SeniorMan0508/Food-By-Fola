@@ -2,28 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="menu.css">
-    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-bold-rounded/css/uicons-bold-rounded.css'>
-    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-bold-straight/css/uicons-bold-straight.css'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>menu</title>
+    <title>Menu | Treat Time Food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-bold-straight/css/uicons-bold-straight.css">
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu-data.js" defer></script>
     <script src="menu.js" defer></script>
 </head>
-<body>  
-      
+<body>
+
     <header class="site-header">
         <nav>
-            <div class="logo">
-                <img src="./images/FoodByFola Logo.png" alt="">
-            </div>
+            <a href="index.html" class="logo">
+                <img src="./images/TreatTimeFood_Logo.png" alt="Treat Time Food logo">
+                <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
+            </a>
 
             <ul id="navLinks">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="menu.html">Menu</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="admin.html">Admin</a></li>
             </ul>
 
             <div class="cart-btn">
-                <button onclick="" id="cartCount">Cart (0)</button>
+                <button type="button" id="cartCount">Cart (0)</button>
             </div>
 
             <div class="hamburger">
@@ -32,110 +38,76 @@
         </nav>
     </header>
 
-    <!--HERO SECTION-->
     <main>
         <section class="hero">
             <div class="hero-section">
-                <p><b>OUR MENU</b></p>
-                
+                <p><b>TREAT TIME FOOD MENU</b></p>
+
                 <div class="hero-section1">
                     <h1>Delicious meals,</h1>
-                    <h1 class="made">made <span>for <span class="highlight">you</span> </span></h1>
+                    <h1 class="made">made <span>for <span class="highlight">you</span></span></h1>
                 </div>
             </div>
         </section>
 
-        <section>
-            <span class="dish">
-                <i class="fi fi-br-loading"></i>
-                <p>All Dishes</p>
-            </span>
+        <section class="menu-controls">
+            <div class="menu-toolbar">
+                <span class="dish">
+                    <i class="fi fi-br-loading"></i>
+                    <p>All Dishes</p>
+                </span>
+
+                <div class="search-wrap">
+                    <input type="search" id="menuSearch" placeholder="Search meal name or type..." aria-label="Search meals">
+                </div>
+            </div>
+
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Meal categories">
+                <!-- Populated by menu.js -->
+            </div>
         </section>
 
-        <section class="menu">
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Jollof Rice</h3>
-                <p>#1,500</p>
-                <!-- <select id="protein">
-                    <option value="Choose Protein" disabled selected>Choose Protein</option>
-                    <option value="Turkey" data-price="3000">Turkey</option>
-                    <option value="Chicken" data-price="4000">Chicken</option>
-                </select> -->
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
+        <div id="menuToast" class="menu-toast" hidden></div>
 
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Fried Rice</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Ofada Rice</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Native Rice</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Hot Abula</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Semo</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Poundo Yam</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Eba</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Bread And Ewa Agoyin (Beans) </h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Noodles And Egg</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
-
-            <div class="menu1">
-                <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice">
-                <h3>Small Chops</h3>
-                <p>#1,500</p>
-                <button class="add-to-cart-btn">Add To Cart</button>
-            </div>
+        <section class="menu" id="menuGrid">
+            <!-- Populated dynamically from TreatTimeStore -->
         </section>
     </main>
-    
+
+    <!-- Cart Modal / Drawer -->
+    <div class="cart-modal-backdrop" id="cartModal" hidden>
+        <div class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+            <div class="cart-modal-head">
+                <h2 id="cartModalTitle">Your Order Cart</h2>
+                <button type="button" class="cart-close-btn" id="closeCartModal" aria-label="Close cart">&times;</button>
+            </div>
+
+            <div class="cart-items-list" id="cartItemsList"></div>
+
+            <div class="cart-checkout-fields">
+                <input type="text" id="customerName" placeholder="Your Name (optional)">
+                <input type="text" id="deliveryAddress" placeholder="Delivery Address / Note (optional)">
+            </div>
+
+            <div class="cart-modal-foot">
+                <div class="cart-total-row">
+                    <span>Total</span>
+                    <strong id="cartTotalValue">₦0</strong>
+                </div>
+                <div class="cart-modal-actions">
+                    <button type="button" class="btn-secondary" id="clearCartBtn">Clear Cart</button>
+                    <button type="button" class="btn-whatsapp" id="checkoutWhatsappBtn">Order on WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="menu-footer">
+        <div class="menu-footer-inner">
+            <span>© 2026 Treat Time Food • WhatsApp: <a href="https://wa.me/2348168634540" target="_blank" rel="noopener">0816 863 4540</a> • Email: <a href="mailto:treattimefoodhub@gmail.com">treattimefoodhub@gmail.com</a></span>
+            <span><a href="admin.html">Admin Meal Upload</a></span>
+        </div>
+    </footer>
+
 </body>
 </html>

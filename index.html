@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FoodByFola | Delicious Meals Made With Love</title>
+<title>Treat Time Food | Delicious Meals Made With Love</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-bold-rounded/css/uicons-bold-rounded.css'>
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
@@ -11,28 +11,30 @@
 <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-bold-straight/css/uicons-bold-straight.css'>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="./menu-data.js" defer></script>
 <script src="./script.js" defer></script>
-</head>  
-<body> 
+</head>
+<body>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header">
   <nav class="container header-inner">
-    <a href="#" class="logo">  
-      <img src="./images/FoodByFola Logo.png" alt="" class="logo-icon">
+    <a href="#home" class="logo">
+      <img src="./images/logo treat time.jpeg" alt="Treat Time Food logo" class="logo-icon">
+      <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
     </a>
 
     <nav class="main-nav" id="main-nav">
       <a href="#home" class="active">Home</a>
       <a href="menu.html">Menu</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#gallery">Gallery</a>  
-      <a href="#testimonials">Testimonials</a>
-      <a href="#contact">Contact</a> 
+      <a href="#experience">Services</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#catering">Catering</a>
+      <a href="#food-showcase">Food Gallery</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-    <a href="#contact" class="btn btn-primary btn-order">
+    <a href="menu.html" class="btn btn-primary btn-order">
       Order Now
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6H21" stroke="white" stroke-width="1.8"/><path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
     </a>
@@ -45,18 +47,18 @@
 <section class="hero" id="home">
   <div class="container hero-inner">
     <div class="hero-content">
-      <span class="eyebrow">Welcome to FoodByFola <span class="leaf">🌿</span></span>
+      <span class="eyebrow">Welcome to Treat Time Food <span class="leaf">🌿</span></span>
       <h1 class="hero-title">Delicious Meals<br>Made With <span class="text-accent">Love</span></h1>
       <p class="hero-desc">We serve mouth-watering dishes prepared with fresh ingredients and a touch of love. Taste the difference in every bite.</p>
 
       <div class="hero-btns">
-        <a href="#contact" class="btn btn-primary">
+        <a href="menu.html" class="btn btn-primary">
           Order Online
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="#menu" class="btn btn-outline">
+        <a href="menu.html" class="btn btn-outline">
           View Menu
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#2B1810" stroke-width="1.8"/><path d="M8 8H16M8 12H16M8 16H12" stroke="#2B1810" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8H16M8 12H16M8 16H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </a>
       </div>
 
@@ -72,8 +74,8 @@
         <div class="stat">
             <i class="fi fi-br-list"></i>
           <div>
-            <strong>50+</strong>
-            <small>Dishes</small>
+            <strong>100%</strong>
+            <small>Freshly Made</small>
           </div>
         </div>
         <div class="stat">
@@ -94,313 +96,346 @@
       <div class="floating-card card-peppersoup">
         <img src="images/peppersoup.jpg" alt="Peppersoup">
         <p class="fc-title">Peppersoup</p>
-        <span class="fc-tag"> Hot &amp; Spicy</span>
+        <span class="fc-tag">Hot &amp; Spicy</span>
       </div>
 
       <div class="floating-card card-moimoi">
         <img src="images/moimoi.jpg" alt="Moi Moi">
         <p class="fc-title">Moi Moi</p>
-        <span class="fc-tag"> Local Favorite</span>
+        <span class="fc-tag">Local Favorite</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WHY CHOOSE US ============ -->
-<section class="why-choose" id="services">
-  <div class="container">
-    <div class="section-heading center">
-      <span class="eyebrow">Why Choose</span>
-      <h2>Why Choose FoodByFola</h2>
-    </div>
-
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="why-icon">
-            <i class="fi fi-br-recipe"></i>
-        </div>
-        <h3>Fresh Ingredients</h3>
-        <p>We use only the freshest and highest quality ingredients in our meals.</p>
-      </div>
-
-      <div class="why-card">
-        <div class="why-icon">
-            <i class="fa-solid fa-truck-fast"></i>
-        </div>
-        <h3>Fast Delivery</h3>
-        <p>Quick and reliable delivery right to your doorstep, always on time.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-            <i class="fi fi-bs-hat-chef"></i>
-        </div>
-        <h3>Professional Chefs</h3>
-        <p>Our experienced chefs bring passion and expertise to every dish.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-            <i class="fi fi-br-wallet"></i>
-        </div>
-        <h3>Affordable Prices</h3>
-        <p>Premium meals at prices that are friendly and affordable.</p>
-      </div>
-    </div>
+<!-- ============ BRAND PROMISE STRIP ============ -->
+<section class="brand-strip" aria-label="Treat Time Food Highlights">
+  <div class="container brand-strip-inner">
+    <div class="strip-item"><span>01</span> Fresh Market Ingredients Daily</div>
+    <div class="strip-dot" aria-hidden="true">✦</div>
+    <div class="strip-item"><span>02</span> Hygienic Gourmet Kitchen</div>
+    <div class="strip-dot" aria-hidden="true">✦</div>
+    <div class="strip-item"><span>03</span> Party Trays &amp; Corporate Bowls</div>
+    <div class="strip-dot" aria-hidden="true">✦</div>
+    <div class="strip-item"><span>04</span> Fast WhatsApp Ordering</div>
   </div>
 </section>
 
-<!-- ============ POPULAR DISHES ============ -->
-<section class="popular-dishes" id="menu">
+<!-- ============ 1. SLIDING FOOD SHOWCASE ANIMATION ============ -->
+<section class="food-showcase-section" id="food-showcase">
   <div class="container">
     <div class="section-heading split">
       <div>
-        <span class="eyebrow">Our Menu</span>
-        <h2>Popular Dishes</h2>
+        <span class="eyebrow">Visual Cravings</span>
+        <h2>Freshly Plated <span class="text-accent">In Motion</span></h2>
       </div>
-      <a href="#" class="link-arrow">View All Menu
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="showcase-controls">
+        <button type="button" class="btn btn-outline showcase-toggle" id="showcaseToggleBtn" aria-pressed="false">Pause Slide</button>
+        <a href="menu.html" class="link-arrow">Order From Menu →</a>
+      </div>
     </div>
+  </div>
 
-    <div class="dish-grid">
-
-      <div class="dish-card">
-        <img src="./images/Jollof Rice And Chicken.jpg" alt="Jollof Rice & Chicken">
-        <div class="dish-body">
-          <h4>Jollof Rice &amp; Chicken</h4>
-          <div class="dish-meta"><span class="rating">⭐ 4.9 (120)</span><span class="price">₦3,500</span></div>
-          <button class="btn btn-primary btn-block">Order From Menu</button>
-        </div>
-      </div>
-
-      <div class="dish-card">
-        <img src="./images/Fried Rice And Chicken.jpg" alt="Fried Rice & Turkey">
-        <div class="dish-body">
-          <h4>Fried Rice &amp; Turkey</h4>
-          <div class="dish-meta"><span class="rating">⭐ 4.8 (98)</span><span class="price">₦3,800</span></div>
-          <button class="btn btn-primary btn-block">Order From Menu</button>
-        </div>
-      </div>
-
-      <div class="dish-card">
-        <img src="./images/Bread And Beans.jpg" alt="Egusi Soup & Pounded Yam">
-        <div class="dish-body">
-          <h4>Bread &amp; Beans</h4>
-          <div class="dish-meta"><span class="rating">⭐ 4.9 (110)</span><span class="price">₦3,200</span></div>
-          <button class="btn btn-primary btn-block">Order From Menu</button>
-        </div>
-      </div>
-
-      <div class="dish-card">
-        <img src="./images/Rosted Meat.jpg" alt="Grilled Chicken & Chips">
-        <div class="dish-body">
-          <h4>Grilled Chicken &amp; Chips</h4>
-          <div class="dish-meta"><span class="rating">⭐ 4.7 (75)</span><span class="price">₦3,000</span></div>
-          <button class="btn btn-primary btn-block">Order From Menu</button>
-        </div>
-      </div>
-
-      <div class="dish-card">
-        <img src="./images/Ofada And Native Rice.jpg" alt="Ofada Rice & Beef">
-        <div class="dish-body">
-          <h4>Ofada  &amp; Native Rice</h4>
-          <div class="dish-meta"><span class="rating">⭐ 4.8 (85)</span><span class="price">₦3,200</span></div>
-          <button class="btn btn-primary btn-block">Order From Menu</button>
-        </div>
-      </div>
-
-      <div class="dish-card">
-        <img src="./images/Noodles And Egg.jpg" alt="Peppered Goat Meat">
-        <div class="dish-body">
-          <h4>Noodles &amp; Egg</h4>
-          <div class="dish-meta"><span class="rating">⭐ 4.9 (90)</span><span class="price">₦3,800</span></div>
-          <button class="btn btn-primary btn-block">Order From Menu</button>
-        </div>
-      </div>
-
+  <div class="food-slider-viewport" id="foodSliderViewport" aria-label="Sliding gallery of Treat Time Food dishes">
+    <div class="food-slider-track" id="foodSliderTrack">
+      <figure class="food-slide-card">
+        <img src="./images/slide-party-jollof.jpg" alt="Smoky Party Jollof &amp; Chicken">
+        <figcaption><span>Signature Rice</span><strong>Smoky Party Jollof</strong></figcaption>
+      </figure>
+      <figure class="food-slide-card">
+        <img src="./images/slide-grill-platter.jpg" alt="Peppered Grill &amp; Suya Platter">
+        <figcaption><span>Grills &amp; Suya</span><strong>Peppered Grill Platter</strong></figcaption>
+      </figure>
+      <figure class="food-slide-card">
+        <img src="./images/slide-fried-rice.jpg" alt="Festive Fried Rice &amp; Small Chops">
+        <figcaption><span>Party Trays</span><strong>Fried Rice &amp; Chops</strong></figcaption>
+      </figure>
+      <figure class="food-slide-card">
+        <img src="./images/peppersoup.jpg" alt="Hot &amp; Spicy Peppersoup">
+        <figcaption><span>Soups &amp; Specials</span><strong>Hot &amp; Spicy Peppersoup</strong></figcaption>
+      </figure>
+      <figure class="food-slide-card">
+        <img src="./images/moimoi.jpg" alt="Freshly Steamed Moi Moi">
+        <figcaption><span>Local Classic</span><strong>Steamed Gourmet Moi Moi</strong></figcaption>
+      </figure>
+      <figure class="food-slide-card">
+        <img src="./images/hero section image.jpg" alt="Jollof Rice &amp; Grilled Chicken Bowl">
+        <figcaption><span>Chef's Favorite</span><strong>Jollof &amp; Roasted Chicken</strong></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ PROMO BANNER ============ -->
-<section class="promo">
+<!-- ============ 3. HOW ORDERING WORKS (3 STEPS) ============ -->
+<section class="how-section" id="how-it-works">
   <div class="container">
-    <div class="promo-banner">
-      <img src="./images/hero section image.jpg" alt="Special offer dish" class="promo-img">
-      <div class="promo-text">
-        <span class="eyebrow">Special Offer</span>
-        <h3>Get 20% Off On Your First Order!</h3>
-        <p>Use code <span class="promo-code">FOLA20</span> at checkout</p>
-      </div>
-      <a href="#contact" class="btn btn-primary">
-        Order Now
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="section-heading center">
+      <span class="eyebrow">Simple &amp; Fast</span>
+      <h2>From Our Kitchen To Your Table</h2>
+      <p class="section-sub">Ordering your favourite meal from Treat Time Food takes less than a minute.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-tag">Step 01</span>
+        <div class="step-icon"><i class="fi fi-br-list"></i></div>
+        <h3>Browse Today's Menu</h3>
+        <p>Explore freshly published meal photos, prices, and full descriptions on our interactive menu page.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-tag">Step 02</span>
+        <div class="step-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <h3>Build Your Food Cart</h3>
+        <p>Add your favourite plates, adjust quantities, and include your delivery address or pickup preference.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-tag">Step 03</span>
+        <div class="step-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3>Confirm On WhatsApp</h3>
+        <p>Send your itemized cart straight to <strong>0816 863 4540</strong> for instant kitchen confirmation and dispatch.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============ ABOUT US ============ -->
-<section class="about" id="about">
-  <div class="container about-inner">
-    <div class="about-visual">
-      <img src="./images/chef fola.jpg" alt="Head chef of FoodByFola" class="about-img">
-      <div class="experience-badge">
-        <strong>10+</strong>
-        <span>Years of<br>Experience</span>
+<!-- ============ 4. CATERING & SPECIAL PACKAGES ============ -->
+<section class="catering-section" id="catering">
+  <div class="container catering-box">
+    <div class="catering-content">
+      <span class="eyebrow">Events &amp; Bulk Bowls</span>
+      <h2>Hosting A Celebration Or Office Lunch?</h2>
+      <p>From intimate family dinners to birthdays and corporate meetings, we prepare custom party trays and sealed lunch packs tailored to your guest count.</p>
+
+      <div class="package-pills">
+        <span>Party Food Trays</span>
+        <span>Office Lunch Packs</span>
+        <span>Family Weekend Bowls</span>
+        <span>Custom Event Menus</span>
+      </div>
+
+      <div class="catering-actions">
+        <a href="https://wa.me/2348168634540?text=Hello%20Treat%20Time%20Food!%20I%20would%20like%20to%20inquire%20about%20a%20catering%20or%20bulk%20bowl%20order." target="_blank" rel="noopener" class="btn btn-primary">
+          Request Catering Quote
+        </a>
       </div>
     </div>
 
-    <div class="about-content">
-      <span class="eyebrow">About Us</span>
-      <h2>A Passion For Great Food</h2>
-      <p>FoodByFola was born out of a passion for cooking and a desire to bring people together through delicious, home-style meals. Every recipe is crafted with love, using authentic spices and ingredients that give you that unforgettable taste.</p>
-
-      <ul class="about-checklist">
-        <li>✔ Hygienic cooking environment</li>
-        <li>✔ Authentic local &amp; continental dishes</li>
-        <li>✔ Customer satisfaction is our priority</li>
-      </ul>
-
-      <a href="#about" class="btn btn-outline">Learn More About Us
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="#2B1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="catering-visual">
+      <div class="catering-mosaic">
+        <img src="./images/slide-party-jollof.jpg" alt="Smoky Party Jollof Catering">
+        <img src="./images/slide-fried-rice.jpg" alt="Festive Fried Rice &amp; Small Chops">
+        <img src="./images/slide-grill-platter.jpg" alt="Peppered Grill &amp; Suya Platter">
+        <img src="./images/peppersoup.jpg" alt="Hot Peppersoup Bowl">
+      </div>
     </div>
-
-    <div class="about-script" aria-hidden="true">Cooked<br>With<br>Love</div>
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
-<section class="testimonials" id="testimonials">
+<!-- ============ 4B. PUBLISHED KITCHEN MENU SHOWCASE ============ -->
+<section class="curated-menu" id="menu">
   <div class="container">
     <div class="section-heading split">
-      <div class="center-mobile">
-        <h2>What Our Customers Say</h2>
+      <div>
+        <span class="eyebrow">Fresh From Our Kitchen</span>
+        <h2>Today's Published Menu</h2>
       </div>
-      <a href="#" class="link-arrow">View All Reviews
+      <a href="menu.html" class="link-arrow">Explore Full Menu
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
 
-    <div class="testimonial-slider">
-      <button class="slider-arrow prev" aria-label="Previous">‹</button>
-
-      <div class="testimonial-track">
-        <div class="testimonial-card">
-          <div class="t-head">
-            <img src="images/avatar-tolu.jpg" alt="Tolu Adebayo" class="t-avatar">
-            <div>
-              <h5>Tolu Adebayo</h5>
-              <span>Lagos, Nigeria</span>
-            </div>
-          </div>
-          <div class="t-stars">★★★★★</div>
-          <p>The jollof rice is simply the best I've ever had! Always fresh, tasty and delivered on time.</p>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="t-head">
-            <img src="images/avatar-damilola.jpg" alt="Damilola Sunday" class="t-avatar">
-            <div>
-              <h5>Damilola Sunday</h5>
-              <span>Abuja, Nigeria</span>
-            </div>
-          </div>
-          <div class="t-stars">★★★★★</div>
-          <p>FoodByFola never disappoints. The portion, the taste, the packaging, everything is top-notch!</p>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="t-head">
-            <img src="images/avatar-chioma.jpg" alt="Chioma Okafor" class="t-avatar">
-            <div>
-              <h5>Chioma Okafor</h5>
-              <span>Port Harcourt, Nigeria</span>
-            </div>
-          </div>
-          <div class="t-stars">★★★★★</div>
-          <p>I love how my meals always taste homemade. You can really taste the love in every bite.</p>
-        </div>
+    <div class="dish-grid" id="homeDishGrid">
+      <div class="dish-empty-state">
+        <h3>Menu Coming Soon</h3>
+        <p>Our chef is curating today's fresh dishes. Publish meals with pictures, prices, and descriptions.</p>
       </div>
-
-      <button class="slider-arrow next" aria-label="Next">›</button>
-    </div>
-
-    <div class="slider-dots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
     </div>
   </div>
 </section>
 
-<!-- ============ FOOD GALLERY ============ -->
-<section class="gallery" id="gallery">
+<!-- ============ 5. COMMUNITY LOVE / REVIEWS ============ -->
+<section class="reviews-section" id="reviews">
   <div class="container">
     <div class="section-heading split">
-      <h2>Food <span class="text-accent">Gallery</span></h2>
-      <a href="#" class="link-arrow">View Full Gallery
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div>
+        <span class="eyebrow">Guest Voices</span>
+        <h2>Loved By Foodies Across Town</h2>
+      </div>
+      <a href="https://wa.me/2348168634540" target="_blank" rel="noopener" class="link-arrow">Chat With Us On WhatsApp →</a>
     </div>
 
-    <div class="gallery-grid">
-      <img src="./images/Fried Rice And Chicken.jpg" alt="Gallery dish 1">
-      <img src="./images/Rosted Meat.jpg" alt="Gallery dish 2">
-      <img src="./images/hero section image.jpg" alt="Gallery dish 3">
-      <img src="./images/moimoi.jpg" alt="Gallery dish 4">
-      <img src="./images/Ofada And Native Rice.jpg" alt="Gallery dish 5">
-      <img src="./images/Noodles And Egg.jpg" alt="Gallery dish 6">
+    <div class="reviews-bento">
+      <article class="review-quote">
+        <div class="t-stars">★★★★★</div>
+        <p>"The seasoning and portion size are unmatched. My weekend bowls arrived hot and right on schedule."</p>
+        <div class="t-head">
+          <div class="t-avatar t-avatar-badge" aria-hidden="true">TA</div>
+          <div>
+            <h5>Tolu Adebayo</h5>
+            <span>Lagos, Nigeria</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-quote featured-quote">
+        <div class="t-stars">★★★★★</div>
+        <p>"Treat Time Food handled our office lunch packs without a single miss. Neat packaging, rich aroma, and zero stress."</p>
+        <div class="t-head">
+          <div class="t-avatar t-avatar-badge" aria-hidden="true">DS</div>
+          <div>
+            <h5>Damilola Sunday</h5>
+            <span>Abuja, Nigeria</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-quote">
+        <div class="t-stars">★★★★★</div>
+        <p>"Every bite tastes genuinely homemade. Ordering straight through WhatsApp makes repeat orders effortless."</p>
+        <div class="t-head">
+          <div class="t-avatar t-avatar-badge" aria-hidden="true">CO</div>
+          <div>
+            <h5>Chioma Okafor</h5>
+            <span>Port Harcourt, Nigeria</span>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============ BOOK A TABLE / CONTACT ============ -->
-<section class="book-table" id="contact">
-  <div class="container book-inner">
-    <div class="book-content">
-      <h2>Book A Table / <span class="text-accent">Order Now</span></h2>
-      <p>Fill in the form and we'll get back to you or you can order instantly.</p>
-
-      <div class="contact-info">
-        <div class="contact-item">
-          <span class="ci-icon">📞</span> 0901 234 5678
-        </div>
-        <div class="contact-item">
-          <span class="ci-icon">✉️</span> foodbyfola@gmail.com
-        </div>
-        <div class="contact-item">
-          <span class="ci-icon">📍</span> 123 Food Street, Lagos, Nigeria
+<!-- ============ 2. CULINARY EXPERIENCE & SERVICES ============ -->
+<section class="experience-section" id="experience">
+  <div class="container experience-grid">
+    <div class="experience-media">
+      <div class="media-collage">
+        <img src="./images/Treat Time.jpeg" alt="Chef preparing meals at Treat Time Food" class="collage-main">
+        <div class="collage-card">
+          <!-- <img src="./images/shop image.jpg" alt="Treat Time Food kitchen"> -->
+          <div class="collage-caption">
+            <strong>Crafted With Care</strong>
+            <span>Authentic flavours, warm hospitality</span>
+          </div>
         </div>
       </div>
+    </div>
 
+    <div class="experience-copy">
+      <span class="eyebrow">The Treat Time Standard</span>
+      <h2>Every Bowl Tells A Story Of <span class="text-accent">Freshness</span></h2>
+      <p class="lead-copy">Whether it is a weekday lunch craving, a family weekend feast, or an office celebration, Treat Time Food cooks every plate fresh to order with rich spices and generous portions.</p>
+
+      <div class="pillar-list">
+        <div class="pillar-item">
+          <div class="pillar-num">01</div>
+          <div>
+            <h3>Made Fresh To Order</h3>
+            <p>Zero shortcuts. Every pot is seasoned from scratch with hand-picked produce and quality cuts.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num">02</div>
+          <div>
+            <h3>Sealed &amp; Hot Delivery</h3>
+            <p>Thoughtfully packaged in spill-proof bowls so your meal arrives piping hot and ready to enjoy.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num">03</div>
+          <div>
+            <h3>Flexible Ordering</h3>
+            <p>Pick your dishes online and confirm directly with our kitchen on WhatsApp in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. DIRECT CONCIERGE & ORDER FORM ============ -->
+<section class="concierge-section" id="contact">
+  <div class="container concierge-card">
+    <div class="concierge-info">
+      <span class="eyebrow">Direct Kitchen Line</span>
+      <h2>Place An Order Or Reserve A Package</h2>
+      <p>Send your request below and it opens directly in WhatsApp with our kitchen team.</p>
+
+      <div class="concierge-details">
+        <a href="https://wa.me/2348168634540" target="_blank" rel="noopener" class="concierge-link">
+          <span class="ci-badge">📞</span>
+          <div>
+            <small>WhatsApp &amp; Orders</small>
+            <strong>0816 863 4540</strong>
+          </div>
+        </a>
+        <a href="mailto:treattimefoodhub@gmail.com" class="concierge-link">
+          <span class="ci-badge">✉️</span>
+          <div>
+            <small>Email Inquiries</small>
+            <strong>treattimefoodhub@gmail.com</strong>
+          </div>
+        </a>
+        <div class="concierge-link">
+          <span class="ci-badge">🕒</span>
+          <div>
+            <small>Kitchen Hours</small>
+            <strong>Mon–Fri 9AM–9PM • Sat–Sun 10AM–10PM</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concierge-form-wrap">
+      <div class="concierge-form-head">
+        <h3>Order &amp; Package Request Form</h3>
+        <p>Fill in your details below — we'll confirm availability right away.</p>
+      </div>
       <form class="book-form">
         <div class="form-row">
-          <input type="text" placeholder="Your Name" required>
-          <input type="email" placeholder="Your Email" required>
+          <div class="form-field">
+            <label for="orderName">Full Name</label>
+            <input id="orderName" type="text" placeholder="Your Name" required>
+          </div>
+          <div class="form-field">
+            <label for="orderEmail">Email Address</label>
+            <input id="orderEmail" type="email" placeholder="Your Email" required>
+          </div>
         </div>
         <div class="form-row">
-          <input type="tel" placeholder="Phone Number">
-          <select>
-            <option value="">Select Service</option>
-            <option value="dine-in">Dine In</option>
-            <option value="delivery">Delivery</option>
-            <option value="pickup">Pickup</option>
-          </select>
+          <div class="form-field">
+            <label for="orderPhone">Phone / WhatsApp</label>
+            <input id="orderPhone" type="tel" placeholder="e.g., 0816 863 4540">
+          </div>
+          <div class="form-field">
+            <label for="orderService">Service Type</label>
+            <select id="orderService">
+              <option value="">Select Service</option>
+              <option value="delivery">Doorstep Delivery</option>
+              <option value="pickup">Kitchen Pickup</option>
+              <option value="catering">Event / Bulk Catering</option>
+            </select>
+          </div>
         </div>
         <div class="form-row">
-          <input type="date" placeholder="Date">
-          <input type="time" placeholder="Time">
+          <div class="form-field">
+            <label for="orderDate">Preferred Date</label>
+            <input id="orderDate" type="date">
+          </div>
+          <div class="form-field">
+            <label for="orderTime">Preferred Time</label>
+            <input id="orderTime" type="time">
+          </div>
         </div>
-        <textarea placeholder="Message (Optional)" rows="3"></textarea>
-        <button type="submit" class="btn btn-primary btn-block">Reserve / Send Message
+        <div class="form-field">
+          <label for="orderNotes">Order Details / Message</label>
+          <textarea id="orderNotes" placeholder="Tell us what you'd like to order or ask..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Order Inquiry on WhatsApp
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </form>
-    </div>
-
-    <div class="book-visual">
-      <img src="./images/shop image.jpg" alt="FoodByFola restaurant storefront">
     </div>
   </div>
 </section>
@@ -409,29 +444,27 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="#" class="logo footer-logo">
-        <img src="./images/FoodByFola Logo.png" alt="" class="logo-icon">
-        <span class="logo-text">Food<span class="logo-by">By</span>Fola</span>
+      <a href="#home" class="logo footer-logo">
+        <img src="./images/TreatTimeFood_Logo.png" alt="Treat Time Food logo" class="logo-icon">
+        <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
       </a>
-      <p>Delicious meals made with love. Thank you for choosing FoodByFola.</p>
+      <p>Delicious meals made with love. Thank you for choosing Treat Time Food.</p>
       <div class="footer-socials">
-        <!-- <a href="#" aria-label="Facebook">
-            <i class="fi fi-brands-facebook"></i>
-        </a>
-        <a href="#" aria-label="Instagram">◎</a>
-        <a href="#" aria-label="Twitter">𝕏</a>
-        <a href="#" aria-label="TikTok">♪</a> -->
+        <a href="https://wa.me/2348168634540" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">💬</a>
+        <a href="mailto:treattimefoodhub@gmail.com" aria-label="Email" title="Email">✉️</a>
       </div>
     </div>
 
     <div class="footer-col">
       <h5>Quick Links</h5>
       <a href="#home">Home</a>
-      <a href="#menu">Menu</a>
-      <a href="#about">About Us</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#contact">Order Now</a>
+      <a href="menu.html">Menu</a>
+      <a href="#experience">Services</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#catering">Catering</a>
+      <a href="#food-showcase">Food Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="admin.html">Admin Portal</a>
     </div>
 
     <div class="footer-col">
@@ -442,7 +475,7 @@
 
     <div class="footer-col footer-newsletter">
       <h5>Newsletter</h5>
-      <p>Subscribe to get updates on our latest offers and new dishes.</p>
+      <p>Subscribe to get updates on our latest offers and freshly published dishes.</p>
       <form class="newsletter-form">
         <input type="email" placeholder="Enter your email">
         <button type="submit" class="btn btn-primary">Subscribe</button>
@@ -452,8 +485,8 @@
 
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <span>© 2024 FoodByFola. All Rights Reserved.</span>
-      <span class="footer-legal"><a href="#">Privacy Policy</a> | <a href="#">Terms &amp; Conditions</a></span>
+      <span>© 2026 Treat Time Food. All Rights Reserved.</span>
+      <span class="footer-legal"><a href="menu.html">Menu</a> | <a href="admin.html">Admin Portal</a></span>
     </div>
   </div>
 </footer>
