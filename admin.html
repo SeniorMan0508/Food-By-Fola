@@ -15,7 +15,7 @@
 <header class="admin-header">
     <div class="container admin-header-inner">
         <a href="index.html" class="logo">
-            <img src="./images/TreatTimeFood_Logo.png" alt="Treat Time Food logo">
+            <img src="./images/logo treat time.jpeg" alt="Treat Time Food logo">
             <div>
                 <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
                 <span class="admin-badge">Admin Portal</span>
@@ -40,11 +40,15 @@
         <div class="stats-row">
             <div class="stat-box">
                 <strong id="statTotalMeals">0</strong>
-                <span>Total Meals</span>
+                <span>Plates</span>
+            </div>
+            <div class="stat-box">
+                <strong id="statProteins">0</strong>
+                <span>Proteins</span>
             </div>
             <div class="stat-box">
                 <strong id="statCategories">0</strong>
-                <span>Meal Types</span>
+                <span>Categories</span>
             </div>
             <div class="stat-box">
                 <strong id="statFeatured">0</strong>
@@ -80,8 +84,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="mealNameInput">Meal Name <span class="req">*</span></label>
-                    <input type="text" id="mealNameInput" placeholder="e.g., Smoky Jollof Rice & Chicken" required>
+                    <label for="mealNameInput">Meal Name (Per Plate) <span class="req">*</span></label>
+                    <input type="text" id="mealNameInput" placeholder="e.g., Smoky Party Jollof Rice" required>
                 </div>
 
                 <div class="form-group">
@@ -97,26 +101,54 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="mealPriceInput">Price (₦) <span class="req">*</span></label>
-                    <input type="number" id="mealPriceInput" min="0" step="50" placeholder="e.g., 3500" required>
+                    <label for="mealPriceInput">Base Price Per Plate (₦) <span class="req">*</span></label>
+                    <input type="number" id="mealPriceInput" min="0" step="50" placeholder="e.g., 2000" required>
                 </div>
 
                 <div class="form-group">
                     <label for="mealDescriptionInput">Food Description <span class="req">*</span></label>
-                    <textarea id="mealDescriptionInput" rows="3" placeholder="e.g., Served hot with grilled chicken, plantain, and signature pepper sauce." required></textarea>
+                    <textarea id="mealDescriptionInput" rows="3" placeholder="e.g., Generous plate of smoky party jollof served with fried plantain and coleslaw." required></textarea>
                 </div>
 
                 <label class="checkbox-row">
-                    <input type="checkbox" id="mealFeaturedInput">
-                    <span>Feature in "Popular Dishes" on Home page</span>
+                    <input type="checkbox" id="mealAllowProteinsInput" checked>
+                    <span>Allow customers to pick any protein with this plate</span>
                 </label>
 
-                <button type="submit" class="btn-primary-full" id="submitMealBtn">Publish Meal to Menu</button>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="mealFeaturedInput">
+                    <span>Feature in "Today's Published Menu" on Home page</span>
+                </label>
+
+                <button type="submit" class="btn-primary-full" id="submitMealBtn">Publish Plate to Menu</button>
             </form>
         </aside>
 
-        <!-- Existing Meals List Panel -->
-        <section class="panel list-panel">
+        <div class="admin-right-stack">
+            <!-- Protein Options Panel -->
+            <section class="panel protein-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="proteinFormHeading">Protein Options</h2>
+                        <p class="panel-sub">Add proteins customers can pair with any plate (e.g., Chicken, Turkey, Beef, Fish, Egg).</p>
+                    </div>
+                    <button type="button" id="cancelProteinEditBtn" class="text-btn" hidden>Cancel</button>
+                </div>
+
+                <form id="proteinForm" class="protein-form">
+                    <input type="hidden" id="editingProteinId">
+                    <input type="text" id="proteinNameInput" placeholder="Protein name (e.g., Peppered Turkey)" required>
+                    <input type="number" id="proteinPriceInput" min="0" step="50" placeholder="Price (₦)" required>
+                    <button type="submit" class="btn-primary-sm" id="submitProteinBtn">Add Protein</button>
+                </form>
+
+                <div id="adminProteinsList" class="protein-list">
+                    <!-- Populated by admin.js -->
+                </div>
+            </section>
+
+            <!-- Existing Meals List Panel -->
+            <section class="panel list-panel">
             <div class="list-header">
                 <h2>Current Menu Items</h2>
                 <div class="list-actions">
@@ -140,6 +172,7 @@
                 <!-- Populated by admin.js -->
             </div>
         </section>
+        </div>
     </section>
 </main>
 

@@ -214,6 +214,116 @@ body{
     align-items: start;
 }
 
+.admin-right-stack{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel-sub{
+    font-size: 13px;
+    color: var(--text-body);
+    margin-top: 3px;
+}
+
+.protein-form{
+    display: grid;
+    grid-template-columns: 1fr 140px auto;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.protein-form input{
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-soft);
+    background: var(--cream);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: var(--dark);
+    outline: none;
+}
+
+.protein-form input:focus{
+    border-color: var(--orange);
+    background: var(--white);
+}
+
+.btn-primary-sm{
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--orange);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-primary-sm:hover{
+    background: var(--orange-dark);
+}
+
+.protein-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.protein-chip{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--dark);
+}
+
+.protein-chip.is-off{
+    opacity: 0.55;
+}
+
+.protein-chip strong{
+    color: var(--orange-dark);
+}
+
+.protein-chip-actions{
+    display: flex;
+    gap: 6px;
+}
+
+.chip-btn{
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.chip-btn.toggle{
+    background: var(--white);
+    color: var(--dark);
+    border: 1px solid var(--border-soft);
+}
+
+.chip-btn.edit{
+    background: var(--dark);
+    color: var(--white);
+}
+
+.chip-btn.delete{
+    background: #FDECEA;
+    color: var(--danger);
+}
+
 .panel{
     background: var(--white);
     border: 1px solid var(--border-soft);
@@ -589,9 +699,13 @@ body{
         padding: 0 16px;
     }
 
+    .protein-form{
+        grid-template-columns: 1fr;
+    }
+
     .stats-row{
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         width: 100%;
         gap: 8px;
     }

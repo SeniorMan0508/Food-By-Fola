@@ -17,7 +17,7 @@
     <header class="site-header">
         <nav>
             <a href="index.html" class="logo">
-                <img src="./images/TreatTimeFood_Logo.png" alt="Treat Time Food logo">
+                <img src="./images/logo treat time.jpeg" alt="Treat Time Food logo">
                 <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
             </a>
 
@@ -25,11 +25,20 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="menu.html" class="active">Menu</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
-                <li><a href="admin.html">Admin</a></li>
             </ul>
 
             <div class="cart-btn">
-                <button type="button" id="cartCount">Cart (0)</button>
+                <button type="button" id="cartCount" class="cart-trigger" aria-label="Open order cart">
+                    <span class="cart-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                            <path d="M3 6H21" stroke="currentColor" stroke-width="1.9"/>
+                            <path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="cart-label">Cart</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
             </div>
 
             <div class="hamburger">
@@ -46,6 +55,11 @@
                 <div class="hero-section1">
                     <h1>Delicious meals,</h1>
                     <h1 class="made">made <span>for <span class="highlight">you</span></span></h1>
+                </div>
+
+                <div class="per-plate-notice" role="note">
+                    <span class="notice-badge">Per Plate Only</span>
+                    <p>All meals are served and priced <strong>per full plate (not per spoon)</strong>. Pick any protein(s) you want for your plate below.</p>
                 </div>
             </div>
         </section>
@@ -86,7 +100,13 @@
 
             <div class="cart-checkout-fields">
                 <input type="text" id="customerName" placeholder="Your Name (optional)">
+                <div class="cart-field-group">
+                    <label for="customerPhone" class="cart-field-label">Active Calling Number <span class="req">*</span></label>
+                    <input type="tel" id="customerPhone" inputmode="tel" placeholder="e.g., 0801 234 5678" required>
+                    <small class="cart-field-hint">📞 Must be an active calling number so our delivery rider can reach you.</small>
+                </div>
                 <input type="text" id="deliveryAddress" placeholder="Delivery Address / Note (optional)">
+                <p id="cartCheckoutError" class="cart-error-msg" hidden></p>
             </div>
 
             <div class="cart-modal-foot">

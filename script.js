@@ -28,7 +28,7 @@ if (hamburger && navLinks) {
             dishGrid.innerHTML = `
                 <div class="dish-empty-state">
                     <h3>Menu Coming Soon</h3>
-                    <p>Our chef is curating today's fresh dishes. Publish meals with pictures, prices, and descriptions.</p>
+                    <p>Our chef is curating today's fresh dishes. Check back shortly or message us on WhatsApp to order.</p>
                 </div>
             `;
         } else {
@@ -38,6 +38,7 @@ if (hamburger && navLinks) {
                     const safeType = escapeHtml(meal.type || 'Chef Special');
                     const safeDesc = escapeHtml(meal.description || 'Freshly prepared with love.');
                     const priceText = store.formatNaira(meal.price);
+                    const proteinHint = meal.allowProteins !== false ? 'Pick your protein' : 'Per plate';
                     return `
                         <div class="dish-card">
                             <img src="${meal.image}" alt="${safeName}">
@@ -46,36 +47,19 @@ if (hamburger && navLinks) {
                                 <h4>${safeName}</h4>
                                 <p class="dish-desc">${safeDesc}</p>
                                 <div class="dish-meta">
-                                    <span class="rating">Freshly Made</span>
-                                    <span class="price">${priceText}</span>
+                                    <span class="rating">${proteinHint}</span>
+                                    <span class="price">${priceText} <small>/ plate</small></span>
                                 </div>
-                                <button type="button" class="btn btn-primary btn-block home-order-btn" data-id="${escapeHtml(meal.id)}">Order From Menu</button>
+                                <a href="menu.html" class="btn btn-primary btn-block">Pick Protein &amp; Order</a>
                             </div>
                         </div>
                     `;
                 })
                 .join('');
-
-            dishGrid.querySelectorAll('.home-order-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const meal = allMeals.find((m) => m.id === btn.dataset.id);
-                    if (meal) {
-                        const cart = store.getCart();
-                        cart.push({
-                            id: meal.id,
-                            name: meal.name,
-                            type: meal.type,
-                            price: meal.price
-                        });
-                        store.saveCart(cart);
-                    }
-                    window.location.href = 'menu.html?added=1';
-                });
-            });
         }
     }
 
-    // Concierge Order / Inquiry form -> WhatsApp message
+    // Concierge Catering Inquiry form -> Mail (mailto)
     const bookForm = document.querySelector('.book-form');
     if (bookForm) {
         bookForm.addEventListener('submit', (event) => {
@@ -89,20 +73,22 @@ if (hamburger && navLinks) {
             const time = inputs[5]?.value || 'Not specified';
             const notes = inputs[6]?.value.trim() || 'None';
 
-            const message = [
-                `Hello ${store.BRAND_CONFIG.name}!`,
-                `New Order / Package Inquiry:`,
+            const subject = `Small Chops / Event Catering Inquiry - ${name || 'New Client'}`;
+            const body = [
+                `Hello ${store.BRAND_CONFIG.name},`,
+                '',
+                `Small Chops / Event Catering Inquiry:`,
                 `Name: ${name}`,
                 `Email: ${email}`,
                 `Phone: ${phone || 'Not provided'}`,
-                `Service: ${service}`,
-                `Date: ${date}`,
-                `Time: ${time}`,
-                `Notes: ${notes}`
+                `Catering Service: ${service}`,
+                `Event Date: ${date}`,
+                `Event Time: ${time}`,
+                `Event Details: ${notes}`
             ].join('\n');
 
-            const waUrl = `https://wa.me/${store.BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(waUrl, '_blank', 'noopener');
+            const mailtoUrl = `mailto:${store.BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
 
             let statusEl = bookForm.querySelector('.form-status-msg');
             if (!statusEl) {
@@ -110,7 +96,7 @@ if (hamburger && navLinks) {
                 statusEl.className = 'form-status-msg';
                 bookForm.appendChild(statusEl);
             }
-            statusEl.textContent = `Opening WhatsApp to send your request to ${store.BRAND_CONFIG.name} (${store.BRAND_CONFIG.phoneDisplay})!`;
+            statusEl.textContent = `Opening your email app to send this inquiry to ${store.BRAND_CONFIG.email}!`;
             bookForm.reset();
         });
     }

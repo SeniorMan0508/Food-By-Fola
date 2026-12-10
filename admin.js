@@ -19,7 +19,17 @@
     const customMealTypeInput = document.getElementById('customMealTypeInput');
     const mealPriceInput = document.getElementById('mealPriceInput');
     const mealDescriptionInput = document.getElementById('mealDescriptionInput');
+    const mealAllowProteinsInput = document.getElementById('mealAllowProteinsInput');
     const mealFeaturedInput = document.getElementById('mealFeaturedInput');
+
+    const proteinForm = document.getElementById('proteinForm');
+    const editingProteinIdInput = document.getElementById('editingProteinId');
+    const proteinFormHeading = document.getElementById('proteinFormHeading');
+    const cancelProteinEditBtn = document.getElementById('cancelProteinEditBtn');
+    const proteinNameInput = document.getElementById('proteinNameInput');
+    const proteinPriceInput = document.getElementById('proteinPriceInput');
+    const submitProteinBtn = document.getElementById('submitProteinBtn');
+    const adminProteinsList = document.getElementById('adminProteinsList');
 
     const adminAlert = document.getElementById('adminAlert');
     const adminMealsGrid = document.getElementById('adminMealsGrid');
@@ -27,6 +37,7 @@
     const adminTypeFilter = document.getElementById('adminTypeFilter');
 
     const statTotalMeals = document.getElementById('statTotalMeals');
+    const statProteins = document.getElementById('statProteins');
     const statCategories = document.getElementById('statCategories');
     const statFeatured = document.getElementById('statFeatured');
 
@@ -91,11 +102,20 @@
         mealForm.reset();
         editingMealIdInput.value = '';
         formHeading.textContent = 'Upload New Meal';
-        submitMealBtn.textContent = 'Publish Meal to Menu';
+        submitMealBtn.textContent = 'Publish Plate to Menu';
         cancelEditBtn.hidden = true;
         customTypeGroup.hidden = true;
         customMealTypeInput.required = false;
+        mealAllowProteinsInput.checked = true;
         setPreviewImage('');
+    }
+
+    function resetProteinFormState() {
+        proteinForm.reset();
+        editingProteinIdInput.value = '';
+        proteinFormHeading.textContent = 'Protein Options';
+        submitProteinBtn.textContent = 'Add Protein';
+        cancelProteinEditBtn.hidden = true;
     }
 
     function populateFilterDropdown(meals) {
@@ -108,17 +128,84 @@
         adminTypeFilter.value = types.includes(currentVal) ? currentVal : 'All';
     }
 
-    function updateStats(meals) {
+    function updateStats(meals, proteins) {
         const types = new Set(meals.map((m) => m.type).filter(Boolean));
         const featuredCount = meals.filter((m) => m.featured).length;
         statTotalMeals.textContent = meals.length;
+        if (statProteins) statProteins.textContent = proteins.length;
         statCategories.textContent = types.size;
         statFeatured.textContent = featuredCount;
     }
 
+    function renderProteinsList() {
+        const proteins = store.getProteins();
+        updateStats(store.getMeals(), proteins);
+
+        if (proteins.length === 0) {
+            adminProteinsList.innerHTML = '<p class="panel-sub">No proteins added yet. Add options like Chicken, Turkey, Beef, Goat Meat, Fish, or Egg above.</p>';
+            return;
+        }
+
+        adminProteinsList.innerHTML = proteins
+            .map((protein) => {
+                const safeId = escapeHtml(protein.id);
+                const safeName = escapeHtml(protein.name);
+                const isAvail = protein.available !== false;
+                return `
+                    <div class="protein-chip ${isAvail ? '' : 'is-off'}">
+                        <span>${safeName} • <strong>${store.formatNaira(protein.price)}</strong></span>
+                        <div class="protein-chip-actions">
+                            <button type="button" class="chip-btn toggle" data-id="${safeId}">${isAvail ? 'In Stock' : 'Out'}</button>
+                            <button type="button" class="chip-btn edit" data-id="${safeId}">Edit</button>
+                            <button type="button" class="chip-btn delete" data-id="${safeId}">×</button>
+                        </div>
+                    </div>
+                `;
+            })
+            .join('');
+
+        adminProteinsList.querySelectorAll('.chip-btn.toggle').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const protein = store.getProteins().find((p) => p.id === btn.dataset.id);
+                if (!protein) return;
+                store.updateProtein(protein.id, { available: protein.available === false });
+                renderProteinsList();
+            });
+        });
+
+        adminProteinsList.querySelectorAll('.chip-btn.edit').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const protein = store.getProteins().find((p) => p.id === btn.dataset.id);
+                if (!protein) return;
+                editingProteinIdInput.value = protein.id;
+                proteinNameInput.value = protein.name;
+                proteinPriceInput.value = protein.price;
+                proteinFormHeading.textContent = 'Edit Protein';
+                submitProteinBtn.textContent = 'Save Protein';
+                cancelProteinEditBtn.hidden = false;
+                proteinNameInput.focus();
+            });
+        });
+
+        adminProteinsList.querySelectorAll('.chip-btn.delete').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const protein = store.getProteins().find((p) => p.id === btn.dataset.id);
+                if (!protein) return;
+                if (!confirm(`Delete "${protein.name}" from protein options?`)) return;
+                store.deleteProtein(protein.id);
+                if (editingProteinIdInput.value === protein.id) {
+                    resetProteinFormState();
+                }
+                showAlert(`Removed protein "${protein.name}".`);
+                renderProteinsList();
+            });
+        });
+    }
+
     function renderMealsList() {
         const meals = store.getMeals();
-        updateStats(meals);
+        const proteins = store.getProteins();
+        updateStats(meals, proteins);
         populateFilterDropdown(meals);
 
         const q = (adminSearchInput.value || '').trim().toLowerCase();
@@ -135,7 +222,7 @@
 
         if (filtered.length === 0) {
             const msg = meals.length === 0
-                ? 'No dishes published yet. Use the form on the left to upload your first food picture, price, and description!'
+                ? 'No dishes published yet. Use the form on the left to publish your first food picture, price per plate, and description!'
                 : 'No meals match your search or category filter.';
             adminMealsGrid.innerHTML = `<p class="empty-admin-msg">${msg}</p>`;
             return;
@@ -147,17 +234,19 @@
                 const safeName = escapeHtml(meal.name);
                 const safeType = escapeHtml(meal.type || 'Chef Special');
                 const safeDesc = escapeHtml(meal.description || '');
+                const allowsProteins = meal.allowProteins !== false;
                 return `
                     <article class="admin-meal-card">
                         <img src="${meal.image}" alt="${safeName}">
                         <div class="admin-meal-body">
                             <div class="meal-card-top">
                                 <span class="type-pill">${safeType}</span>
-                                ${meal.featured ? '<span class="featured-pill">★ Popular</span>' : ''}
+                                ${meal.featured ? '<span class="featured-pill">★ Featured</span>' : ''}
                             </div>
                             <h3>${safeName}</h3>
                             ${safeDesc ? `<p class="admin-meal-desc">${safeDesc}</p>` : ''}
-                            <div class="admin-meal-price">${store.formatNaira(meal.price)}</div>
+                            <div class="admin-meal-price">${store.formatNaira(meal.price)} <small>/ plate</small></div>
+                            <span class="admin-meal-desc">${allowsProteins ? '✓ Custom protein picker enabled' : '• Standalone item (no protein picker)'}</span>
                             <div class="admin-card-actions">
                                 <button type="button" class="card-btn edit" data-id="${safeId}">Edit</button>
                                 <button type="button" class="card-btn delete" data-id="${safeId}">Delete</button>
@@ -195,6 +284,7 @@
         mealNameInput.value = meal.name;
         mealPriceInput.value = meal.price;
         mealDescriptionInput.value = meal.description || '';
+        mealAllowProteinsInput.checked = meal.allowProteins !== false;
         mealFeaturedInput.checked = Boolean(meal.featured);
 
         const knownType = store.MEAL_TYPES.includes(meal.type);
@@ -211,7 +301,7 @@
         }
 
         setPreviewImage(meal.image);
-        formHeading.textContent = 'Edit Meal';
+        formHeading.textContent = 'Edit Plate';
         submitMealBtn.textContent = 'Save Changes';
         cancelEditBtn.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -246,6 +336,37 @@
     });
 
     cancelEditBtn.addEventListener('click', resetFormState);
+    cancelProteinEditBtn.addEventListener('click', resetProteinFormState);
+
+    proteinForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = proteinNameInput.value.trim();
+        const price = Number(proteinPriceInput.value);
+        if (!name || Number.isNaN(price) || price < 0) {
+            showAlert('Enter a valid protein name and price.', 'error');
+            return;
+        }
+
+        const editingId = editingProteinIdInput.value;
+        if (editingId) {
+            const res = store.updateProtein(editingId, { name, price });
+            if (!res.ok) {
+                showAlert(res.error, 'error');
+                return;
+            }
+            showAlert(`Updated protein "${name}" (${store.formatNaira(price)}).`);
+        } else {
+            const res = store.addProtein({ name, price });
+            if (!res.ok) {
+                showAlert(res.error, 'error');
+                return;
+            }
+            showAlert(`Added protein "${name}" (${store.formatNaira(price)})!`);
+        }
+
+        resetProteinFormState();
+        renderProteinsList();
+    });
 
     mealForm.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -257,6 +378,7 @@
                 : mealTypeSelect.value;
         const price = Number(mealPriceInput.value);
         const description = mealDescriptionInput.value.trim();
+        const allowProteins = mealAllowProteinsInput.checked;
         const featured = mealFeaturedInput.checked;
 
         if (!currentImageDataUrl) {
@@ -264,7 +386,7 @@
             return;
         }
         if (!name || !type || !description || Number.isNaN(price) || price < 0) {
-            showAlert('Please fill in meal name, type, price, and food description.', 'error');
+            showAlert('Please fill in meal name, type, price per plate, and food description.', 'error');
             return;
         }
 
@@ -275,6 +397,7 @@
                 type,
                 price,
                 description,
+                allowProteins,
                 image: currentImageDataUrl,
                 featured
             });
@@ -289,6 +412,7 @@
                 type,
                 price,
                 description,
+                allowProteins,
                 image: currentImageDataUrl,
                 featured
             });
@@ -296,7 +420,7 @@
                 showAlert(res.error, 'error');
                 return;
             }
-            showAlert(`Published "${name}" (${store.formatNaira(price)}) to the live menu!`);
+            showAlert(`Published "${name}" (${store.formatNaira(price)} / plate) to the live menu!`);
         }
 
         resetFormState();
@@ -307,8 +431,11 @@
     adminTypeFilter.addEventListener('change', renderMealsList);
 
     exportMenuBtn.addEventListener('click', () => {
-        const meals = store.getMeals();
-        const blob = new Blob([JSON.stringify(meals, null, 2)], { type: 'application/json' });
+        const payload = {
+            meals: store.getMeals(),
+            proteins: store.getProteins()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -324,13 +451,27 @@
         reader.onload = () => {
             try {
                 const parsed = JSON.parse(reader.result);
-                if (!Array.isArray(parsed)) throw new Error('Invalid JSON format.');
-                const res = store.saveMeals(parsed);
-                if (!res.ok) {
-                    showAlert(res.error, 'error');
-                    return;
+                if (Array.isArray(parsed)) {
+                    const res = store.saveMeals(parsed);
+                    if (!res.ok) {
+                        showAlert(res.error, 'error');
+                        return;
+                    }
+                    showAlert(`Imported ${parsed.length} plates successfully.`);
+                } else if (parsed && Array.isArray(parsed.meals)) {
+                    const res = store.saveMeals(parsed.meals);
+                    if (!res.ok) {
+                        showAlert(res.error, 'error');
+                        return;
+                    }
+                    if (Array.isArray(parsed.proteins)) {
+                        store.saveProteins(parsed.proteins);
+                    }
+                    showAlert(`Imported ${parsed.meals.length} plates and ${(parsed.proteins || []).length} proteins successfully.`);
+                } else {
+                    throw new Error('Invalid JSON format.');
                 }
-                showAlert(`Imported ${parsed.length} meals successfully.`);
+                renderProteinsList();
                 renderMealsList();
             } catch (err) {
                 showAlert('Could not import file: ' + err.message, 'error');
@@ -341,16 +482,16 @@
     });
 
     clearMenuBtn.addEventListener('click', () => {
-        if (!confirm('Remove all published meals from the menu?')) {
+        if (!confirm('Remove all published plates from the menu?')) {
             return;
         }
         store.clearAllMeals();
         resetFormState();
-        showAlert('All meals removed. Publish new dishes whenever you are ready.');
+        showAlert('All plates removed. Publish new dishes whenever you are ready.');
         renderMealsList();
     });
 
     populateTypeSelect();
+    renderProteinsList();
     renderMealsList();
 })();
-
