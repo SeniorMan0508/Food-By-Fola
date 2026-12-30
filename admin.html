@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Admin Portal | Treat Time Food</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" defer></script>
     <script src="menu-data.js" defer></script>
     <script src="admin.js" defer></script>
 </head>
-<body>
+<body> 
 
 <header class="admin-header">
     <div class="container admin-header-inner">
@@ -18,19 +19,60 @@
             <img src="./images/logo treat time.jpeg" alt="Treat Time Food logo">
             <div>
                 <span class="logo-text">Treat <span class="logo-by">Time</span> Food</span>
-                <span class="admin-badge">Admin Portal</span>
             </div>
         </a>
 
         <nav class="admin-nav">
-            <a href="index.html">Home</a>
             <a href="menu.html" class="btn-outline-sm">View Live Menu</a>
+            <button type="button" id="adminSignOutBtn" class="btn-signout-sm" hidden>Sign Out</button>
         </nav>
     </div>
 </header>
 
 <main class="container admin-main">
-    <section class="admin-intro">
+    <!-- Owner Login Gate -->
+    <section id="adminAuthSection" class="auth-gate">
+        <div class="auth-card panel">
+            <span class="eyebrow">Owner Access Only</span>
+            <h1>Sign In to Manage Menu</h1>
+            <p class="auth-sub">Sign in with your verified owner account to publish plates, pictures, prices, and protein options live to all customers.</p>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-auth-mode="signin" id="tabSignIn">Sign In</button>
+                <button type="button" class="auth-tab" data-auth-mode="signup" id="tabSignUp">First-Time Setup</button>
+            </div>
+
+            <div id="authAlert" class="admin-alert" hidden></div>
+
+            <form id="authForm" class="meal-form">
+                <div class="form-group">
+                    <label for="authEmailInput">Owner Email</label>
+                    <input type="email" id="authEmailInput" value="treattimefoodhub@gmail.com" placeholder="treattimefoodhub@gmail.com" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPasswordInput">Password</label>
+                    <input type="password" id="authPasswordInput" placeholder="Enter password (min. 6 characters)" autocomplete="current-password" minlength="6" required>
+                </div>
+                <button type="submit" class="btn-primary-full" id="authSubmitBtn">Sign In</button>
+            </form>
+
+            <div class="auth-foot">
+                <button type="button" id="forgotPasswordBtn" class="text-btn">Forgot password?</button>
+                <small id="authHelperNote">First time here? Switch to <strong>First-Time Setup</strong> to create your owner password and confirm via Gmail.</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="adminUnauthorizedSection" class="auth-gate" hidden>
+        <div class="auth-card panel">
+            <span class="eyebrow">Access Restricted</span>
+            <h1>Owner Verification Required</h1>
+            <p class="auth-sub" id="unauthorizedMsg">This account does not have permission to edit the Treat Time Food menu. Please sign in with the verified owner email (<strong>treattimefoodhub@gmail.com</strong>).</p>
+            <button type="button" id="unauthorizedSignOutBtn" class="btn-primary-full">Sign Out &amp; Try Again</button>
+        </div>
+    </section>
+
+    <section class="admin-intro" id="adminIntro" hidden> 
         <div>
             <span class="eyebrow">Menu Publishing</span>
             <h1>Publish Your Meals</h1>
@@ -59,7 +101,7 @@
 
     <div id="adminAlert" class="admin-alert" hidden></div>
 
-    <section class="admin-workspace">
+    <section class="admin-workspace" id="adminWorkspace" hidden>
         <!-- Upload / Edit Meal Panel -->
         <aside class="panel upload-panel">
             <div class="panel-head">
@@ -179,7 +221,7 @@
 <footer class="admin-footer">
     <div class="container admin-footer-inner">
         <span>Treat Time Food • WhatsApp: 0816 863 4540 • Email: treattimefoodhub@gmail.com</span>
-        <span>Saved locally in this browser for instant menu updates</span>
+        <span>Synced live to all customer devices via Supabase</span>
     </div>
 </footer>
 

@@ -2,6 +2,26 @@
     const store = window.TreatTimeStore;
     if (!store) return;
 
+    // Auth elements
+    const adminAuthSection = document.getElementById('adminAuthSection');
+    const adminUnauthorizedSection = document.getElementById('adminUnauthorizedSection');
+    const unauthorizedMsg = document.getElementById('unauthorizedMsg');
+    const unauthorizedSignOutBtn = document.getElementById('unauthorizedSignOutBtn');
+    const adminSignOutBtn = document.getElementById('adminSignOutBtn');
+    const adminIntro = document.getElementById('adminIntro');
+    const adminWorkspace = document.getElementById('adminWorkspace');
+
+    const authForm = document.getElementById('authForm');
+    const authEmailInput = document.getElementById('authEmailInput');
+    const authPasswordInput = document.getElementById('authPasswordInput');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authAlert = document.getElementById('authAlert');
+    const tabSignIn = document.getElementById('tabSignIn');
+    const tabSignUp = document.getElementById('tabSignUp');
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+    const authHelperNote = document.getElementById('authHelperNote');
+
+    // Meal form elements
     const mealForm = document.getElementById('mealForm');
     const editingMealIdInput = document.getElementById('editingMealId');
     const formHeading = document.getElementById('formHeading');
@@ -22,6 +42,7 @@
     const mealAllowProteinsInput = document.getElementById('mealAllowProteinsInput');
     const mealFeaturedInput = document.getElementById('mealFeaturedInput');
 
+    // Protein form elements
     const proteinForm = document.getElementById('proteinForm');
     const editingProteinIdInput = document.getElementById('editingProteinId');
     const proteinFormHeading = document.getElementById('proteinFormHeading');
@@ -31,6 +52,7 @@
     const submitProteinBtn = document.getElementById('submitProteinBtn');
     const adminProteinsList = document.getElementById('adminProteinsList');
 
+    // Workspace elements
     const adminAlert = document.getElementById('adminAlert');
     const adminMealsGrid = document.getElementById('adminMealsGrid');
     const adminSearchInput = document.getElementById('adminSearchInput');
@@ -45,12 +67,22 @@
     const importMenuInput = document.getElementById('importMenuInput');
     const clearMenuBtn = document.getElementById('clearMenuBtn');
 
-    let currentImageDataUrl = '';
+    let authMode = 'signin';
+    let currentImageUrl = '';
+    let pendingImageBlob = null;
+    let pendingPreviewObjectUrl = null;
+    let hasLoadedDashboard = false;
 
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
+    }
+
+    function showAuthAlert(message, type = 'success') {
+        authAlert.textContent = message;
+        authAlert.className = `admin-alert ${type}`;
+        authAlert.hidden = false;
     }
 
     function showAlert(message, type = 'success') {
@@ -60,9 +92,143 @@
         clearTimeout(showAlert._timer);
         showAlert._timer = setTimeout(() => {
             adminAlert.hidden = true;
-        }, 4000);
+        }, 4500);
     }
 
+    function setAuthMode(mode) {
+        authMode = mode;
+        const isSignUp = mode === 'signup';
+        tabSignIn.classList.toggle('active', !isSignUp);
+        tabSignUp.classList.toggle('active', isSignUp);
+        authSubmitBtn.textContent = isSignUp ? 'Create Owner Account' : 'Sign In';
+        authPasswordInput.autocomplete = isSignUp ? 'new-password' : 'current-password';
+        authAlert.hidden = true;
+        if (isSignUp) {
+            authHelperNote.innerHTML = 'Only <strong>treattimefoodhub@gmail.com</strong> gets admin access after clicking the confirmation link sent to Gmail.';
+        } else {
+            authHelperNote.innerHTML = 'First time here? Switch to <strong>First-Time Setup</strong> to create your owner password and confirm via Gmail.';
+        }
+    }
+
+    tabSignIn.addEventListener('click', () => setAuthMode('signin'));
+    tabSignUp.addEventListener('click', () => setAuthMode('signup'));
+
+    function setViewState(state, userEmail = '') {
+        adminAuthSection.hidden = state !== 'login';
+        adminUnauthorizedSection.hidden = state !== 'unauthorized';
+        adminIntro.hidden = state !== 'admin';
+        adminWorkspace.hidden = state !== 'admin';
+        adminSignOutBtn.hidden = state !== 'admin';
+        if (state !== 'admin') {
+            adminAlert.hidden = true;
+            hasLoadedDashboard = false;
+        }
+        if (state === 'unauthorized' && userEmail) {
+            unauthorizedMsg.innerHTML = `Signed in as <strong>${escapeHtml(userEmail)}</strong>, which is not authorized to edit the Treat Time Food menu. Please sign in with the verified owner email (<strong>treattimefoodhub@gmail.com</strong>).`;
+        }
+    }
+
+    async function handleSession(session) {
+        if (!session || !session.user) {
+            setViewState('login');
+            return;
+        }
+        const isAdmin = await store.checkIsAdmin(session.user.id);
+        if (!isAdmin) {
+            setViewState('unauthorized', session.user.email || '');
+            return;
+        }
+        setViewState('admin', session.user.email || '');
+        if (!hasLoadedDashboard) {
+            hasLoadedDashboard = true;
+            await refreshDashboard();
+        }
+    }
+
+    async function refreshDashboard() {
+        adminMealsGrid.innerHTML = '<p class="empty-admin-msg">Loading published plates from cloud database...</p>';
+        adminProteinsList.innerHTML = '<p class="panel-sub">Loading proteins...</p>';
+        const [mealsRes, proteinsRes] = await Promise.all([
+            store.fetchMeals(),
+            store.fetchProteins()
+        ]);
+        if (!mealsRes.ok) {
+            showAlert(`Could not load plates: ${mealsRes.error}`, 'error');
+        } else if (!proteinsRes.ok) {
+            showAlert(`Could not load proteins: ${proteinsRes.error}`, 'error');
+        }
+        renderProteinsList();
+        renderMealsList();
+    }
+
+    authForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const email = authEmailInput.value.trim().toLowerCase();
+        const password = authPasswordInput.value;
+        if (!email || password.length < 6) {
+            showAuthAlert('Please enter your email and a password of at least 6 characters.', 'error');
+            return;
+        }
+
+        authSubmitBtn.disabled = true;
+        authAlert.hidden = true;
+
+        if (authMode === 'signup') {
+            authSubmitBtn.textContent = 'Creating Account...';
+            const res = await store.signUpOwner(email, password);
+            authSubmitBtn.disabled = false;
+            authSubmitBtn.textContent = 'Create Owner Account';
+            if (!res.ok) {
+                showAuthAlert(res.error, 'error');
+                return;
+            }
+            if (res.session) {
+                await handleSession(res.session);
+            } else {
+                showAuthAlert('Account created! Open your email inbox, click the confirmation link, then return here and Sign In.', 'success');
+                setAuthMode('signin');
+            }
+        } else {
+            authSubmitBtn.textContent = 'Signing In...';
+            const res = await store.signIn(email, password);
+            authSubmitBtn.disabled = false;
+            authSubmitBtn.textContent = 'Sign In';
+            if (!res.ok) {
+                showAuthAlert(res.error, 'error');
+                return;
+            }
+            authPasswordInput.value = '';
+            await handleSession(res.session);
+        }
+    });
+
+    forgotPasswordBtn.addEventListener('click', async () => {
+        const email = authEmailInput.value.trim().toLowerCase();
+        if (!email) {
+            showAuthAlert('Enter your owner email address first.', 'error');
+            authEmailInput.focus();
+            return;
+        }
+        forgotPasswordBtn.disabled = true;
+        const res = await store.resetPassword(email);
+        forgotPasswordBtn.disabled = false;
+        if (!res.ok) {
+            showAuthAlert(res.error, 'error');
+            return;
+        }
+        showAuthAlert(`Password reset link sent to ${email}. Check your inbox.`, 'success');
+    });
+
+    async function doSignOut() {
+        await store.signOut();
+        setViewState('login');
+        showAuthAlert('Signed out successfully.', 'success');
+    }
+
+    adminSignOutBtn.addEventListener('click', doSignOut);
+    unauthorizedSignOutBtn.addEventListener('click', doSignOut);
+
+    // ============ MEAL & PROTEIN MANAGEMENT ============
     function populateTypeSelect() {
         const options = store.MEAL_TYPES.map(
             (type) => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`
@@ -71,10 +237,18 @@
         mealTypeSelect.innerHTML = options.join('');
     }
 
+    function clearPendingBlob() {
+        if (pendingPreviewObjectUrl) {
+            URL.revokeObjectURL(pendingPreviewObjectUrl);
+            pendingPreviewObjectUrl = null;
+        }
+        pendingImageBlob = null;
+    }
+
     function setPreviewImage(src) {
-        currentImageDataUrl = src || '';
-        if (currentImageDataUrl) {
-            imagePreview.src = currentImageDataUrl;
+        currentImageUrl = src || '';
+        if (currentImageUrl) {
+            imagePreview.src = currentImageUrl;
             imagePreview.hidden = false;
             dropPlaceholder.hidden = true;
         } else {
@@ -91,8 +265,11 @@
             return;
         }
         try {
-            const compressed = await store.compressImageFile(file, 640, 0.78);
-            setPreviewImage(compressed);
+            const { blob, previewUrl } = await store.compressImageToBlob(file, 800, 0.82);
+            clearPendingBlob();
+            pendingImageBlob = blob;
+            pendingPreviewObjectUrl = previewUrl;
+            setPreviewImage(previewUrl);
         } catch (err) {
             showAlert(err.message || 'Could not process image.', 'error');
         }
@@ -107,6 +284,7 @@
         customTypeGroup.hidden = true;
         customMealTypeInput.required = false;
         mealAllowProteinsInput.checked = true;
+        clearPendingBlob();
         setPreviewImage('');
     }
 
@@ -165,10 +343,14 @@
             .join('');
 
         adminProteinsList.querySelectorAll('.chip-btn.toggle').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 const protein = store.getProteins().find((p) => p.id === btn.dataset.id);
                 if (!protein) return;
-                store.updateProtein(protein.id, { available: protein.available === false });
+                btn.disabled = true;
+                const res = await store.updateProtein(protein.id, { available: protein.available === false });
+                if (!res.ok) {
+                    showAlert(res.error, 'error');
+                }
                 renderProteinsList();
             });
         });
@@ -188,11 +370,17 @@
         });
 
         adminProteinsList.querySelectorAll('.chip-btn.delete').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 const protein = store.getProteins().find((p) => p.id === btn.dataset.id);
                 if (!protein) return;
                 if (!confirm(`Delete "${protein.name}" from protein options?`)) return;
-                store.deleteProtein(protein.id);
+                btn.disabled = true;
+                const res = await store.deleteProtein(protein.id);
+                if (!res.ok) {
+                    showAlert(res.error, 'error');
+                    btn.disabled = false;
+                    return;
+                }
                 if (editingProteinIdInput.value === protein.id) {
                     resetProteinFormState();
                 }
@@ -262,15 +450,21 @@
         });
 
         adminMealsGrid.querySelectorAll('.card-btn.delete').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 const meal = meals.find((m) => m.id === btn.dataset.id);
                 if (!meal) return;
-                if (!confirm(`Delete "${meal.name}" from the menu?`)) return;
-                store.deleteMeal(meal.id);
+                if (!confirm(`Delete "${meal.name}" from the live menu for all customers?`)) return;
+                btn.disabled = true;
+                const res = await store.deleteMeal(meal.id);
+                if (!res.ok) {
+                    showAlert(res.error, 'error');
+                    btn.disabled = false;
+                    return;
+                }
                 if (editingMealIdInput.value === meal.id) {
                     resetFormState();
                 }
-                showAlert(`Deleted "${meal.name}" from the menu.`);
+                showAlert(`Deleted "${meal.name}" from the live menu.`);
                 renderMealsList();
             });
         });
@@ -280,6 +474,7 @@
         const meal = store.getMeals().find((m) => m.id === id);
         if (!meal) return;
 
+        clearPendingBlob();
         editingMealIdInput.value = meal.id;
         mealNameInput.value = meal.name;
         mealPriceInput.value = meal.price;
@@ -338,7 +533,7 @@
     cancelEditBtn.addEventListener('click', resetFormState);
     cancelProteinEditBtn.addEventListener('click', resetProteinFormState);
 
-    proteinForm.addEventListener('submit', (event) => {
+    proteinForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         const name = proteinNameInput.value.trim();
         const price = Number(proteinPriceInput.value);
@@ -347,28 +542,35 @@
             return;
         }
 
+        submitProteinBtn.disabled = true;
         const editingId = editingProteinIdInput.value;
         if (editingId) {
-            const res = store.updateProtein(editingId, { name, price });
+            submitProteinBtn.textContent = 'Saving...';
+            const res = await store.updateProtein(editingId, { name, price });
+            submitProteinBtn.disabled = false;
             if (!res.ok) {
+                submitProteinBtn.textContent = 'Save Protein';
                 showAlert(res.error, 'error');
                 return;
             }
             showAlert(`Updated protein "${name}" (${store.formatNaira(price)}).`);
         } else {
-            const res = store.addProtein({ name, price });
+            submitProteinBtn.textContent = 'Adding...';
+            const res = await store.addProtein({ name, price });
+            submitProteinBtn.disabled = false;
             if (!res.ok) {
+                submitProteinBtn.textContent = 'Add Protein';
                 showAlert(res.error, 'error');
                 return;
             }
-            showAlert(`Added protein "${name}" (${store.formatNaira(price)})!`);
+            showAlert(`Added protein "${name}" (${store.formatNaira(price)}) live for all customers!`);
         }
 
         resetProteinFormState();
         renderProteinsList();
     });
 
-    mealForm.addEventListener('submit', (event) => {
+    mealForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
         const name = mealNameInput.value.trim();
@@ -381,7 +583,7 @@
         const allowProteins = mealAllowProteinsInput.checked;
         const featured = mealFeaturedInput.checked;
 
-        if (!currentImageDataUrl) {
+        if (!currentImageUrl && !pendingImageBlob) {
             showAlert('Please upload a meal picture before publishing.', 'error');
             return;
         }
@@ -390,37 +592,46 @@
             return;
         }
 
+        submitMealBtn.disabled = true;
         const editingId = editingMealIdInput.value;
+
         if (editingId) {
-            const res = store.updateMeal(editingId, {
+            submitMealBtn.textContent = pendingImageBlob ? 'Uploading photo & saving...' : 'Saving changes...';
+            const res = await store.updateMeal(editingId, {
                 name,
                 type,
                 price,
                 description,
                 allowProteins,
-                image: currentImageDataUrl,
+                imageBlob: pendingImageBlob,
                 featured
             });
+            submitMealBtn.disabled = false;
             if (!res.ok) {
+                submitMealBtn.textContent = 'Save Changes';
                 showAlert(res.error, 'error');
                 return;
             }
-            showAlert(`Updated "${name}" on the Treat Time Food menu!`);
+            showAlert(`Updated "${name}" live for all customers!`);
         } else {
-            const res = store.addMeal({
+            submitMealBtn.textContent = 'Uploading photo & publishing...';
+            const res = await store.addMeal({
                 name,
                 type,
                 price,
                 description,
                 allowProteins,
-                image: currentImageDataUrl,
+                imageBlob: pendingImageBlob,
+                image: currentImageUrl,
                 featured
             });
+            submitMealBtn.disabled = false;
             if (!res.ok) {
+                submitMealBtn.textContent = 'Publish Plate to Menu';
                 showAlert(res.error, 'error');
                 return;
             }
-            showAlert(`Published "${name}" (${store.formatNaira(price)} / plate) to the live menu!`);
+            showAlert(`Published "${name}" (${store.formatNaira(price)} / plate) live for all customers!`);
         }
 
         resetFormState();
@@ -448,31 +659,46 @@
         const file = event.target.files && event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
             try {
                 const parsed = JSON.parse(reader.result);
-                if (Array.isArray(parsed)) {
-                    const res = store.saveMeals(parsed);
-                    if (!res.ok) {
-                        showAlert(res.error, 'error');
-                        return;
-                    }
-                    showAlert(`Imported ${parsed.length} plates successfully.`);
-                } else if (parsed && Array.isArray(parsed.meals)) {
-                    const res = store.saveMeals(parsed.meals);
-                    if (!res.ok) {
-                        showAlert(res.error, 'error');
-                        return;
-                    }
-                    if (Array.isArray(parsed.proteins)) {
-                        store.saveProteins(parsed.proteins);
-                    }
-                    showAlert(`Imported ${parsed.meals.length} plates and ${(parsed.proteins || []).length} proteins successfully.`);
-                } else {
+                const incomingMeals = Array.isArray(parsed)
+                    ? parsed
+                    : (parsed && Array.isArray(parsed.meals) ? parsed.meals : null);
+                const incomingProteins = parsed && Array.isArray(parsed.proteins) ? parsed.proteins : [];
+
+                if (!incomingMeals) {
                     throw new Error('Invalid JSON format.');
                 }
+
+                showAlert(`Uploading ${incomingMeals.length} plates and ${incomingProteins.length} proteins to cloud...`, 'success');
+                let importedMeals = 0;
+                for (const m of incomingMeals) {
+                    const res = await store.addMeal({
+                        name: m.name,
+                        type: m.type,
+                        description: m.description || '',
+                        price: m.price,
+                        image: m.image || m.image_url || '',
+                        featured: Boolean(m.featured),
+                        allowProteins: m.allowProteins !== false
+                    });
+                    if (res.ok) importedMeals += 1;
+                }
+
+                let importedProteins = 0;
+                for (const p of incomingProteins) {
+                    const res = await store.addProtein({
+                        name: p.name,
+                        price: p.price,
+                        available: p.available !== false
+                    });
+                    if (res.ok) importedProteins += 1;
+                }
+
                 renderProteinsList();
                 renderMealsList();
+                showAlert(`Imported ${importedMeals} plates and ${importedProteins} proteins live!`);
             } catch (err) {
                 showAlert('Could not import file: ' + err.message, 'error');
             }
@@ -481,17 +707,34 @@
         importMenuInput.value = '';
     });
 
-    clearMenuBtn.addEventListener('click', () => {
-        if (!confirm('Remove all published plates from the menu?')) {
+    clearMenuBtn.addEventListener('click', async () => {
+        if (!confirm('Remove ALL published plates from the live menu for all customers?')) {
             return;
         }
-        store.clearAllMeals();
+        clearMenuBtn.disabled = true;
+        const res = await store.clearAllMeals();
+        clearMenuBtn.disabled = false;
+        if (!res.ok) {
+            showAlert(res.error, 'error');
+            return;
+        }
         resetFormState();
-        showAlert('All plates removed. Publish new dishes whenever you are ready.');
+        showAlert('All plates removed from the live menu.');
         renderMealsList();
     });
 
     populateTypeSelect();
-    renderProteinsList();
-    renderMealsList();
+
+    store.onAuthStateChange((event, session) => {
+        if (event === 'SIGNED_OUT') {
+            setViewState('login');
+        } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+            handleSession(session);
+        }
+    });
+
+    (async () => {
+        const session = await store.getSession();
+        await handleSession(session);
+    })();
 })();

@@ -102,7 +102,7 @@ if (hamburger && navLinks) {
     }
 
     function renderMenu() {
-        const meals = store.getMeals();
+        const meals = store.getMeals().filter((m) => m.available !== false);
         const availableProteins = store.getProteins().filter((p) => p.available !== false);
         renderCategories(meals);
 
@@ -217,6 +217,41 @@ if (hamburger && navLinks) {
                 });
             }
         });
+    }
+
+    async function loadLiveMenu(showLoadingIfEmpty = false) {
+        if (showLoadingIfEmpty && store.getMeals().length === 0) {
+            menuGrid.innerHTML = `
+                <div class="empty-menu-state">
+                    <h3>Loading fresh menu...</h3>
+                    <p>Fetching today's plates and protein options.</p>
+                </div>
+            `;
+        } else if (store.getMeals().length > 0) {
+            renderMenu();
+        }
+
+        const [mealsRes] = await Promise.all([
+            store.fetchMeals(),
+            store.fetchProteins()
+        ]);
+
+        if (!mealsRes.ok && store.getMeals().length === 0) {
+            menuGrid.innerHTML = `
+                <div class="empty-menu-state">
+                    <h3>Could not load menu</h3>
+                    <p>Please check your internet connection and try again.</p>
+                    <button type="button" class="menu-retry-btn" id="retryLoadMenuBtn">Retry</button>
+                </div>
+            `;
+            const retryBtn = document.getElementById('retryLoadMenuBtn');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', () => loadLiveMenu(true));
+            }
+            return;
+        }
+
+        renderMenu();
     }
 
     function getGroupedCart() {
@@ -366,17 +401,12 @@ if (hamburger && navLinks) {
         });
     }
 
-    // Refresh if admin updates plates or proteins in another tab
-    window.addEventListener('storage', (event) => {
-        if (event.key === store.STORAGE_KEY || event.key === store.PROTEINS_KEY) {
-            renderMenu();
-        }
-        if (event.key === store.CART_KEY) {
-            cart = store.getCart();
-            updateCartCount();
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            loadLiveMenu(false);
         }
     });
 
     updateCartCount();
-    renderMenu();
+    loadLiveMenu(true);
 })();

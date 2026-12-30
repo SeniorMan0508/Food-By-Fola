@@ -11,16 +11,21 @@ if (hamburger && navLinks) {
     const store = window.TreatTimeStore;
     if (!store) return;
 
+    const dishGrid = document.getElementById('homeDishGrid');
+    const sliderViewport = document.getElementById('foodSliderViewport');
+    const sliderTrack = document.getElementById('foodSliderTrack');
+    const toggleBtn = document.getElementById('showcaseToggleBtn');
+    const baseSliderHtml = sliderTrack ? sliderTrack.innerHTML : '';
+
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
     }
 
-    // Hydrate Today's Published Menu section from shared store
-    const dishGrid = document.getElementById('homeDishGrid');
-    if (dishGrid) {
-        const allMeals = store.getMeals();
+    function renderPublishedDishes() {
+        if (!dishGrid) return;
+        const allMeals = store.getMeals().filter((m) => m.available !== false);
         const featuredMeals = allMeals.filter((meal) => meal.featured);
         const displayMeals = (featuredMeals.length > 0 ? featuredMeals : allMeals).slice(0, 4);
 
@@ -57,6 +62,45 @@ if (hamburger && navLinks) {
                 })
                 .join('');
         }
+    }
+
+    function renderFoodShowcase() {
+        if (!sliderTrack) return;
+        const publishedMeals = store.getMeals().filter((m) => m.image && m.available !== false);
+        let combined = baseSliderHtml;
+        if (publishedMeals.length > 0) {
+            const dynamicCards = publishedMeals.slice(0, 8).map((meal) => {
+                const safeName = escapeHtml(meal.name);
+                const safeType = escapeHtml(meal.type || 'Published Dish');
+                return `
+                    <figure class="food-slide-card">
+                        <img src="${meal.image}" alt="${safeName}">
+                        <figcaption><span>${safeType}</span><strong>${safeName}</strong></figcaption>
+                    </figure>
+                `;
+            }).join('');
+            combined = dynamicCards + baseSliderHtml;
+        }
+        // Duplicate track contents once so translate3d(-50%) loops seamlessly
+        sliderTrack.innerHTML = combined + combined;
+    }
+
+    async function loadLiveHomeData() {
+        if (store.getMeals().length > 0) {
+            renderPublishedDishes();
+            renderFoodShowcase();
+        }
+        await store.fetchMeals();
+        renderPublishedDishes();
+        renderFoodShowcase();
+    }
+
+    if (sliderViewport && toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            const paused = sliderViewport.classList.toggle('is-paused');
+            toggleBtn.setAttribute('aria-pressed', String(paused));
+            toggleBtn.textContent = paused ? 'Play Slide' : 'Pause Slide';
+        });
     }
 
     // Concierge Catering Inquiry form -> Mail (mailto)
@@ -124,36 +168,11 @@ if (hamburger && navLinks) {
         });
     }
 
-    // Sliding food showcase: merge admin-published meals (if any), clone once for seamless loop, and wire Play/Pause
-    const sliderViewport = document.getElementById('foodSliderViewport');
-    const sliderTrack = document.getElementById('foodSliderTrack');
-    const toggleBtn = document.getElementById('showcaseToggleBtn');
-
-    if (sliderViewport && sliderTrack) {
-        const publishedMeals = store.getMeals().filter((m) => m.image);
-        if (publishedMeals.length > 0) {
-            const dynamicCards = publishedMeals.slice(0, 8).map((meal) => {
-                const safeName = escapeHtml(meal.name);
-                const safeType = escapeHtml(meal.type || 'Published Dish');
-                return `
-                    <figure class="food-slide-card">
-                        <img src="${meal.image}" alt="${safeName}">
-                        <figcaption><span>${safeType}</span><strong>${safeName}</strong></figcaption>
-                    </figure>
-                `;
-            }).join('');
-            sliderTrack.innerHTML = dynamicCards + sliderTrack.innerHTML;
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            loadLiveHomeData();
         }
+    });
 
-        // Duplicate track contents once so translate3d(-50%) loops seamlessly
-        sliderTrack.innerHTML += sliderTrack.innerHTML;
-
-        if (toggleBtn) {
-            toggleBtn.addEventListener('click', () => {
-                const paused = sliderViewport.classList.toggle('is-paused');
-                toggleBtn.setAttribute('aria-pressed', String(paused));
-                toggleBtn.textContent = paused ? 'Play Slide' : 'Pause Slide';
-            });
-        }
-    }
+    loadLiveHomeData();
 })();

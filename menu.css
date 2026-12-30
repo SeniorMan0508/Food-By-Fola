@@ -24,6 +24,20 @@
     box-sizing: border-box;
 }
 
+html{
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+}
+
+input, select, textarea, button{
+    touch-action: manipulation;
+}
+
+input, select, textarea{
+    font-size: 16px;
+    max-width: 100%;
+}
+
 body{
     background-color: var(--cream);
     overflow-x: clip;
@@ -681,7 +695,7 @@ main{
     border: 1.5px solid var(--border-soft);
     background: var(--white);
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 16px;
     color: var(--dark);
     outline: none;
 }
@@ -856,6 +870,23 @@ main{
     text-decoration: underline;
 }
 
+.menu-retry-btn{
+    margin-top: 14px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-retry-btn:hover{
+    background: var(--orange-dark);
+}
+
 .menu-toast{
     position: fixed;
     bottom: 24px;
@@ -896,7 +927,8 @@ main{
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-height: 90vh;
+    max-height: 88dvh;
+    overflow-y: auto;
 }
 
 .cart-modal-head{
@@ -977,12 +1009,13 @@ main{
 
 .cart-checkout-fields input{
     width: 100%;
+    min-width: 0;
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid var(--border-soft);
     background: var(--white);
     font-family: var(--font-body);
-    font-size: 13.5px;
+    font-size: 16px;
     color: var(--dark);
     outline: none;
 }
