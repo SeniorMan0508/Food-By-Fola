@@ -1,6 +1,6 @@
 (function initAdminPage() {
     const store = window.TreatTimeStore;
-    if (!store) return;
+    if (!store) return;  
 
     // Auth elements
     const adminAuthSection = document.getElementById('adminAuthSection');
